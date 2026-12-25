@@ -1,6 +1,6 @@
 # Outlet Visit Companion
 
-[![CI](https://github.com/jafersathikb48/outlet-visit-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/jafersathikb48/outlet-visit-companion/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+[![CI](https://img.shields.io/github/actions/workflow/status/jafersathikb48/outlet-visit-companion/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/jafersathikb48/outlet-visit-companion/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
 A phone app for BDMs who sell iPhones to retail outlets. It tells them which shops to see today and why, takes them through five questions at the counter, and gives them a note to send the owner. The office sees what was agreed as a result of that, not as a separate report.
 
@@ -119,8 +119,6 @@ node --test tests/logic.test.mjs     # needs Node 20 or newer
 ```
 
 They cover the cleaning rules against the supplied files, the ranking, promises, code matching, answer checks and the API. CI runs them on Windows and Linux, with Python 3.9 and 3.13.
-
-How AI was used is in [AI-USAGE.md](AI-USAGE.md).
 
 ## License
 
