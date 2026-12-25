@@ -202,7 +202,8 @@ def write():
     app, rows = build()
     for name, obj in (("data.json", app), ("rows.json", rows)):
         text = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
-        (OUT / name).write_text(text, encoding="utf-8", newline="\n")
+        with open(OUT / name, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
     return app
 
 
