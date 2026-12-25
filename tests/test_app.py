@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import sys
 import tempfile
 import threading
@@ -63,8 +64,8 @@ class RealData(unittest.TestCase):
 class Api(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
-        cls.s = server.start("127.0.0.1", 0, os.path.join(cls.tmp.name, "t.db"))
+        cls.tmp = tempfile.mkdtemp()
+        cls.s = server.start("127.0.0.1", 0, os.path.join(cls.tmp, "t.db"))
         cls.url = f"http://127.0.0.1:{cls.s.server_port}"
         threading.Thread(target=cls.s.serve_forever, daemon=True).start()
 
@@ -72,7 +73,7 @@ class Api(unittest.TestCase):
     def tearDownClass(cls):
         cls.s.shutdown()
         cls.s.server_close()
-        cls.tmp.cleanup()
+        shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def call(self, path, body=None):
         data = None if body is None else json.dumps(body).encode()
