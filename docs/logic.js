@@ -81,6 +81,32 @@ export function reason(s, month) {
   }[s.kind];
 }
 
+// The shop against last month, in words a BDM can say out loud.
+export function versus(shop, months) {
+  const v = shop.value, n = v.length - 1, name = i => monthName(months[i]);
+  if (!v[n] && !v[n - 1]) {
+    const last = v.map(x => x > 0).lastIndexOf(true);
+    return last < 0 ? 'No billing in the last six months.' : `Last bought in ${name(last)}: ${money(v[last])}.`;
+  }
+  const was = `${name(n - 1)} was ${money(v[n - 1])}`, now = `${name(n)}: ${money(v[n])}`;
+  if (!v[n - 1]) return `${now}. Nothing in ${name(n - 1)}.`;
+  const p = Math.round((v[n] / v[n - 1] - 1) * 100);
+  return p ? `${now}, ${p > 0 ? 'up' : 'down'} ${Math.abs(p)}%. ${was}.` : `${now}, about the same as ${name(n - 1)}.`;
+}
+
+// Are the outlets that bring in most of the money being met?
+export function coverage(shops, records, today, top = 100, days = 30) {
+  const big = [...shops].sort((a, b) => sum(b.value) - sum(a.value) || (a.id < b.id ? -1 : 1)).slice(0, top);
+  const met = big.filter(s => visitsTo(s, records).some(r => r.outcome === 'met' && daysBetween(dayOf(r.end), today) < days));
+  return { met: met.length, of: big.length };
+}
+
+export function plusDays(day, n) {
+  const d = new Date(day + 'T12:00');
+  d.setDate(d.getDate() + n);
+  return localDay(d);
+}
+
 export const byTime = records => [...records].sort((a, b) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0));
 export const visitsTo = (shop, records) =>
   byTime(records.filter(r => shop.codes.includes(r.shop) && ['met', 'absent', 'closed'].includes(r.outcome)));

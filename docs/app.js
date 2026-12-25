@@ -119,14 +119,13 @@ function shopPage(id) {
   const s = shopOf(id); if (!s) return missing();
   const st = L.standing(s), last = L.visitsTo(s, S.records).filter(r => r.outcome === 'met').pop();
   const open = Object.entries(L.openPromises(s, S.records)).filter(([, p]) => p && p.due);
-  const v = s.value, now = v.at(-1), prev = v.at(-2);
   const n = s.members.reduce((x, m) => x + m.log.n, 0), logLast = s.members.map(m => m.log).filter(l => l.last).sort((a, b) => a.last < b.last ? 1 : -1)[0];
   top(s.name, '#/');
   main.innerHTML = `<h1>${esc(s.name)}</h1><p class="soft">${esc(s.type)}, ${esc(s.town)}. Owner: ${esc(s.owner)}</p>
     ${s.members.some(m => m.status === 'Hold') ? '<p class="badbox">Marked Hold in the outlet list. Check with the office before you take an order.</p>' : ''}
     ${open.map(([kind, p]) => `<span class="duebox">${esc(dueText({ kind, ...p }))}</span>`).join('')}
     <p class="lead">${esc(L.reason(st, lastMonth()))}</p>
-    ${st.kind === 'never' ? '' : `<p>${lastMonth()}: ${L.money(now)}. ${L.monthName(months().at(-2))}: ${L.money(prev)}.</p>${chart(s)}`}
+    ${st.kind === 'never' ? '' : `<p>${L.versus(s, months())}</p>${chart(s)}`}
     <dl class="facts"><dt>Terms</dt><dd>${esc(s.credit || 'Not recorded')}</dd>
       <dt>Phone</dt><dd>${s.phone ? `<a href="tel:+91${s.phone}">${s.phone}</a>` : 'Not recorded. Ask for it.'}</dd>
       <dt>Last time</dt><dd>${last ? `${L.shortDate(last.end)}. Holding back: ${esc(last.answers.block)}` : 'No visit in this app yet'}</dd>
@@ -191,19 +190,18 @@ function visitPage(id) {
   const help = L.openPromises(s, S.records).help, f = draft.f || {};
   const val = k => esc(f[k] ?? '');
   const num = (k, label) => `<label class="f">${label}<input type="number" inputmode="numeric" min="0" step="1" name="${k}" value="${val(k)}"></label>`;
-  const day = (k, label) => `<label class="f" data-date="${k}">${label}<input type="date" min="${t}" name="${k}" value="${val(k)}"></label>`;
+  const day = (k, label) => `<label class="f" data-date="${k}">${label}<input type="date" min="${t}" name="${k}" value="${val(k)}"></label><div class="quick" data-date="${k}">${[['Tomorrow', 1], ['In 3 days', 3], ['In a week', 7]].map(([w, n]) => `<button type="button" data-for="${k}" data-day="${L.plusDays(t, n)}">${w}</button>`).join('')}</div>`;
   const chips = (k, opts) => `<div class="chips">${opts.map(o => `<label><input type="radio" name="${k}" value="${esc(o)}" ${f[k] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`;
   const body = {
     month: () => num('month', 'iPhones'),
     block: i => chips('block', i.options),
     help: i => (help ? `<p class="duebox">Last time you promised: ${esc(help.what)}, by ${L.shortDate(help.due)}. Was it done?</p>${chips('lastHelpDone', ['Done', 'Not yet'])}<p style="margin-top:14px">And now?</p>` : '') + chips('help', i.options) + day('helpBy', 'By when?'),
-    dues: () => `<div class="pair">${num('owed', 'Owner says they owe (₹)')}${num('collected', 'Collected now (₹)')}</div>` + day('payBy', 'Balance promised by'),
+    dues: () => `<div class="pair">${num('owed', 'Owner owes (₹)')}${num('collected', 'Collected (₹)')}</div>` + day('payBy', 'Balance promised by'),
     order: () => num('order', 'iPhones') + day('orderBy', 'No order today? Ask again on (optional)'),
   };
-  const v = s.value;
   top(s.name, `#/shop/${s.id}`);
   main.innerHTML = `<h1>Five things to settle</h1>
-    <p>${lastMonth()}: <b>${L.money(v.at(-1))}</b>, ${s.units.at(-1)} iPhones. ${L.monthName(months().at(-2))}: <b>${L.money(v.at(-2))}</b>, ${s.units.at(-2)} iPhones.</p>
+    <p><b>${L.versus(s, months())}</b> ${lastMonth()} was ${s.units.at(-1)} iPhones, ${L.monthName(months().at(-2))} was ${s.units.at(-2)}.</p>
     <form id="f" novalidate>${items.map((i, n) => `<fieldset id="q-${i.key}"><legend>${n + 1}. ${esc(i.ask)}</legend>${body[i.key](i)}<p class="err" hidden></p></fieldset>`).join('')}
     <button class="btn">Finish the visit</button></form>
     <p class="small soft">Answers are kept if you get a call or close the app.</p>`;
@@ -212,10 +210,13 @@ function visitPage(id) {
   const n = x => (x === '' || x == null ? NaN : Number(x));
   const show = () => {
     const x = values(), vis = { helpBy: x.help && x.help !== L.NOTHING, payBy: n(x.owed) > n(x.collected), orderBy: x.order !== '' && n(x.order) === 0 };
-    for (const k in vis) $(`[data-date=${k}]`).hidden = !vis[k];
+    for (const k in vis) form.querySelectorAll(`[data-date=${k}]`).forEach(el => { el.hidden = !vis[k]; });
     return vis;
   };
   form.oninput = e => { const m = $('.err', e.target.closest('fieldset')); m.hidden = true; show(); write(key, { ...draft, f: values() }); };
+  form.querySelectorAll('[data-day]').forEach(b => b.onclick = () => {
+    const el = form.elements[b.dataset.for]; el.value = b.dataset.day; el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   show();
   form.onsubmit = async e => {
     e.preventDefault();

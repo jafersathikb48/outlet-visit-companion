@@ -75,6 +75,21 @@ test('answers need amounts and dates that make sense', () => {
   assert.ok(L.checkAnswers({ ...good, month: NaN }, '2026-08-01').month);
 });
 
+test('the shop is compared with last month in words', () => {
+  const m = ['2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07'], say = v => L.versus(shop('A0001', v), m);
+  assert.equal(say([0, 0, 0, 0, 200000, 100000]), 'July: ₹1.0 lakh, down 50%. June was ₹2.0 lakh.');
+  assert.equal(say([0, 0, 500000, 0, 0, 0]), 'Last bought in April: ₹5.0 lakh.');
+  assert.match(say([0, 0, 0, 0, 0, 100000]), /Nothing in June/);
+  assert.match(say([0, 0, 0, 0, 100000, 100000]), /about the same as June/);
+});
+
+test('coverage counts only recent conversations with the biggest outlets', () => {
+  const shops = L.mergeShops([outlet('A0001', [9, 9, 9, 9, 9, 9]), outlet('A0002', [8, 8, 8, 8, 8, 8]), outlet('A0003', [1, 1, 1, 1, 1, 1])]);
+  const v = [met('A0001', noon('2026-08-01')), met('A0002', noon('2026-06-01')), met('A0003', noon('2026-08-01'))];
+  assert.deepEqual(L.coverage(shops, v, '2026-08-02', 2), { met: 1, of: 2 });
+  assert.equal(L.plusDays('2026-12-30', 3), '2027-01-02');
+});
+
 test('dues are written exactly, never rounded', () => {
   const r = met('A0001', noon('2026-08-01'), { owed: 312450, collected: 100000, payBy: '2026-08-09' });
   const text = L.recap(shop('A0001', [9, 9, 9, 9, 9, 9]), r, ['2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07'], 'B');

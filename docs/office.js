@@ -28,9 +28,11 @@ function where(r, s) {
 
 function visits() {
   const all = L.byTime(S.records).reverse().filter(r => ['met', 'absent', 'closed'].includes(r.outcome));
-  if (!all.length) return `<h1>No visits yet</h1><p>Visits appear here as BDMs finish them. <a href="#/">Open the BDM view</a> to record one.</p>`;
+  const c = L.coverage(S.shops, S.records, L.localDay());
+  const big = `<div class="big"><div><b>${c.met} of ${c.of}</b>of the outlets that bill the most were met in the last 30 days</div></div>`;
+  if (!all.length) return `<h1>No visits yet</h1>${big}<p>Visits appear here as BDMs finish them. <a href="#/">Open the BDM view</a> to record one.</p>`;
   const met = all.filter(r => r.outcome === 'met');
-  return `<h1>Visits</h1><p class="soft">What was recorded, with the facts that support it. There is no score, on purpose.</p>
+  return `<h1>Visits</h1><p class="soft">What was recorded, with the facts that support it. There is no score, on purpose.</p>${big}
     <div class="scroll"><table><tr><th>When</th><th>BDM</th><th>Shop</th><th>What happened</th><th>Which shop?</th><th class="n">Collected</th><th class="n">Order</th></tr>
     ${all.map(r => { const s = shopOf(r.shop), a = r.answers;
       return `<tr><td>${L.shortDate(r.end)}<br><span class="soft">${new Date(r.end).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}</span></td><td>${esc(bdmOf(r.bdm).name)}</td>

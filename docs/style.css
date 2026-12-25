@@ -52,6 +52,9 @@ label.f input{margin-top:4px;font-size:1.05rem}
 .chips span{display:block;border:2px solid #8b9a97;border-radius:9px;padding:10px 13px;min-height:46px}
 .chips input:checked + span{background:var(--act);border-color:var(--act);color:#fff}
 .chips input:focus-visible + span{outline:3px solid var(--mark);outline-offset:2px}
+.quick{display:flex;gap:8px;margin-top:8px}
+[hidden]{display:none!important}
+.quick button{flex:1;min-height:44px;border:0;border-radius:9px;background:var(--wash);color:var(--act);font-weight:600;padding:6px}
 .err{color:var(--bad);font-weight:600;margin:8px 0 0}
 .code{font-size:2rem!important;letter-spacing:.35em;text-align:center;font-variant-numeric:tabular-nums}
 .recap{white-space:pre-line;background:var(--wash);border-radius:10px;padding:16px;margin:14px 0}

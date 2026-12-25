@@ -46,14 +46,14 @@ A stricter log would not fix this. BDMs fill it in for someone else, so it gets 
 ## How it works
 
 1. **Today.** Eight shops. Promises that are due come first. Next come shops ranked by money: how far a shop is below its own three-month average, or 20% of the month for a steady one. Two places are kept for shops that went quiet. Every shop shows its reason.
-2. **Before walking in.** Six months of billing, credit terms, and what was promised last time.
+2. **Before walking in.** July against June, six months of billing, credit terms, and what was promised last time.
 3. **At the counter.** The BDM types the four-digit code from a sticker. If it belongs to the shop next door, the app says so and offers to switch. GPS cannot separate shops that share a wall, so location is only a supporting fact.
 4. **Five questions.** Expected sales, what is holding the shop back, what we will do and by when, dues, and the next order. The wording changes with the type of outlet. Each needs a real answer, so there is no box to tick.
 5. **After.** A note to share with the owner. A false entry is harder to make when the owner gets a copy. Our promise stays open until a BDM marks it done, and it moves the shop to the top when it is due.
 
 "Owner not there" and "Shop shut" take one tap and carry no penalty. If honesty costs more than a made-up visit, people make up visits.
 
-The **Office** view shows visits, open promises, what the old log can and cannot tell you, the double codes, and printable stickers. **Open a row** shows any supplied outlet or visit next to what the tool made of it. Try `OA0169` or `V00249`.
+The **Office** view shows visits, how many of the 100 biggest outlets were met in the last 30 days, open promises, what the old log can and cannot tell you, the double codes, and printable stickers. **Open a row** shows any supplied outlet or visit next to what the tool made of it. Try `OA0169` or `V00249`.
 
 ```mermaid
 flowchart LR
@@ -92,6 +92,7 @@ tests/                tests for the cleaning, the rules and the API
 
 - **A trust score or ranking of BDMs.** I left this out on purpose. Once a score exists, people work for the score. The office sees facts instead: code matched, distance from the map pin, minutes on the form, what was agreed.
 - **Sign-in.** Anyone can pick any name and open the office view. It needs real accounts before real use.
+- **A plan for the whole week.** The list covers today. A shop that was met rests for seven days, so the week fills itself in, but a BDM cannot arrange it in advance.
 - **Route planning.** 108 outlets have no coordinates and I could not check the rest, so a route would look more exact than it is.
 - **Orders by model, stock, and sending messages automatically.** Each is its own project. The BDM shares the note from their own phone.
 
