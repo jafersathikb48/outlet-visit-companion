@@ -1,0 +1,33 @@
+{
+  "note": "Draft wording. The real checklists were not supplied, so replace this text with yours. Each type must keep these five items; the app refuses more than five.",
+  "types": {
+    "General Trade": [
+      {"key": "month", "ask": "How many iPhones does the owner expect to sell this month?"},
+      {"key": "block", "ask": "What is holding iPhone sales back here?", "options": ["No cash to buy stock", "Customers want cheaper phones", "No EMI at the counter", "Margin too thin", "Losing to online prices", "Nothing, sales are fine"]},
+      {"key": "help", "ask": "What will we do about it?", "options": ["Send a small starter lot", "Set up an EMI partner", "Explain the current scheme", "Send a display stand", "Nothing needed"]},
+      {"key": "dues", "ask": "What does the owner owe, and what did you collect?"},
+      {"key": "order", "ask": "How many iPhones in the next order?"}
+    ],
+    "Mobile Specialist": [
+      {"key": "month", "ask": "How many iPhones does the owner expect to sell this month?"},
+      {"key": "block", "ask": "Why do buyers leave without an iPhone?", "options": ["Model or colour not in stock", "Staff push another brand", "Staff can't explain the iPhone", "No exchange offer", "Another shop is cheaper", "Nothing, sales are fine"]},
+      {"key": "help", "ask": "What will we do about it?", "options": ["Send the missing models", "Train the counter staff", "Set up an exchange offer", "Explain the current scheme", "Nothing needed"]},
+      {"key": "dues", "ask": "What does the owner owe, and what did you collect?"},
+      {"key": "order", "ask": "How many iPhones to fill the gaps in stock?"}
+    ],
+    "Premium Reseller": [
+      {"key": "month", "ask": "How many iPhones does the owner expect to sell this month?"},
+      {"key": "block", "ask": "What is slowing the store down?", "options": ["Not enough of the new models", "Demo phones missing or broken", "Display not to standard", "Fewer people walking in", "Trained staff have left", "Nothing, sales are fine"]},
+      {"key": "help", "ask": "What will we do about it?", "options": ["Ask for more of the new models", "Replace demo phones", "Fix the display", "Train the store staff", "Nothing needed"]},
+      {"key": "dues", "ask": "What does the owner owe, and what did you collect?"},
+      {"key": "order", "ask": "How many iPhones in the next order?"}
+    ],
+    "Multi-Yard": [
+      {"key": "month", "ask": "Across all counters, how many iPhones does the owner expect to sell this month?"},
+      {"key": "block", "ask": "What is holding the group back?", "options": ["One counter is much weaker", "Stock stuck at the wrong counter", "Counters buy from someone else", "Payment approval is slow", "Wants a better group price", "Nothing, sales are fine"]},
+      {"key": "help", "ask": "What will we do about it?", "options": ["Visit the weak counter", "Help move stock between counters", "Ask office for a group price", "Agree one payment date", "Nothing needed"]},
+      {"key": "dues", "ask": "What does the group owe, and what did you collect?"},
+      {"key": "order", "ask": "How many iPhones in the next order, for all counters?"}
+    ]
+  }
+}
